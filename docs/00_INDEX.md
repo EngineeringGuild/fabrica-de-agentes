@@ -28,9 +28,10 @@ in `project-money` (the IDEA-006 umbrella). The docs below (`01`–`06`) cover o
 | [04_ROADMAP.md](04_ROADMAP.md) | What's live vs. pending for this site |
 | [05_MARKETING.md](05_MARKETING.md) | LP/SEO lane — canonical URLs, sitemap, positioning |
 | [06_OPERATIONS.md](06_OPERATIONS.md) | GH Pages deploy + Hotmart checkout migration |
+| [07_PLAN_REMOVE_BREVO.md](07_PLAN_REMOVE_BREVO.md) | Free PDFs from the site instead of Brevo |
 
 ## Quick context
 
 Live at `fabricadeagentes.caiocastilho.com` (custom domain via `CNAME`, GitHub Pages). Status per
 `project-money/docs/WAR_ROOM.md`: LP live, checkout live, funnel fixed (MSN-017) — pre-first-sale,
-blocked on a handful of Caio HITL items (merge PRs, Hotmart/Brevo config), not on this repo's code.
+blocked on a handful of Caio HITL items (merge PRs, Hotmart config), not on this repo's code.

@@ -27,10 +27,10 @@ ladder (see `project-money/docs/01_VISION.md` for the umbrella-level vision).
   lives in the private repo.
 - Not the marketing strategy/funnel design — that lives in `project-money/docs/marketing/` and
   `project-money/docs/WAR_ROOM.md`.
-- Not an app — pure static site, no backend beyond third-party integrations (Brevo capture, Hotmart
+- Not an app — pure static site, no backend beyond third-party integrations (Hotmart
   checkout, Meta Pixel).
 
 ## Success criteria
 
-Visitors → `/gratis/` lead capture → Brevo email sequence → `/` checkout → Hotmart purchase →
+Visitors → `/gratis/` free download → `/` checkout → Hotmart purchase →
 `/obrigado/`. First real sale is the current blocker (see `04_ROADMAP.md`), not this site's build.

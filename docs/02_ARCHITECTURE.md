@@ -21,7 +21,7 @@ root. Custom domain via `CNAME` (`fabricadeagentes.caiocastilho.com`).
 ```
 /               index.html — the offer LP (R$47 launch price)
 /gratis/        lead magnet — 3 of the 10 agents (01 FAQ, 02 Social Content, 04 Follow-up),
-                Brevo capture form, PDFs served from /downloads/
+                direct PDF downloads from /downloads/, no sign-up
 /obrigado/      post-purchase thank-you page (configured as the Hotmart thank-you redirect)
 /downloads/     public PDF assets (the 3 free-tier agent prompts)
 /automation/    publish_instagram.py — a standalone script, not wired into the site build
@@ -38,11 +38,11 @@ already filled in (`1012110551536514`, confirmed live per MSN-017/2026-07-16). P
 automatically; `Lead`/`InitiateCheckout`/`Purchase` events fire from the relevant pages via
 `window.fdaTrack(eventName, params)`, which is safe to call even if the pixel is disabled (no-op).
 
-## Lead capture
+## Free downloads
 
-`/gratis/` embeds a Brevo form. Delivery of the 3 PDFs is handled by a Brevo automation (not code in
-this repo) — see `project-money/docs/qa/AGENTS_QA_REPORT.md` for the delivery-content history and
-`project-money/docs/marketing/EMAIL_SEQUENCE_BREVO.md` for the sequence itself.
+`/gratis/` links the 3 PDFs in `/downloads/` directly. No form and no personal data. The first download of a visit
+fires the Meta Pixel `Lead` event. The former Brevo form was removed (owner instruction, 2026-12-08); see
+[07_PLAN_REMOVE_BREVO.md](07_PLAN_REMOVE_BREVO.md).
 
 ## Checkout
 
@@ -84,11 +84,8 @@ canonical metadata.
 4. **All three HTML pages parse cleanly.** Measured: `index.html`, `gratis/index.html`,
    `obrigado/index.html` fed through Python's stdlib `html.parser` this pass — no parse errors on any
    of the three.
-5. **Lead-capture form posts to the documented Brevo endpoint.** Measured: `gratis/index.html`'s
-   `#brevo-form` `action=` attribute is a live `sibforms.com` URL, consistent with `02_ARCHITECTURE.md`
-   §Lead capture. The HTML comment directly below it (line 61) already self-flags the real HITL gap —
-   the Brevo automation only attaches the Agente 01 PDF, not all 3 — matching the cross-reference to
-   `project-money/docs/qa/AGENTS_QA_REPORT.md` this doc already makes.
+5. **Free downloads resolve.** `gratis/index.html` links the three files present in `downloads/` (checked
+   2026-12-08). It replaced the check of the former Brevo form.
 6. **TLS/HTTPS enforcement — ✅ now verified live (2026-07-27, MSN-020).** The earlier pass correctly
    refused to assert this: it had no authenticated `gh api`/Pages access, so it carried the
    `*.github.io`-certificate finding forward as-documented instead of claiming a fresh check. That
@@ -117,8 +114,8 @@ assumption.
 **Infra reality (for `INFRA_CHECKLIST.md`):**
 - **Deploy target:** GitHub Pages, `main` branch root, custom domain via `CNAME`. No CD workflow — a
   commit to `main` is the deploy.
-- **DB:** none — no data store in this repo. Lead data lives in Brevo (external SaaS); no export/read
-  path exists from this repo.
+- **DB:** none — no data store in this repo. No lead data is collected by the site;
+  contacts gathered before 2026-12-08 stay in Brevo until the owner exports or deletes them.
 - **CI:** none — no `.github/workflows/` found. Verification is manual: HTML parse check (this pass)
   + `python3 -m py_compile` on `automation/publish_instagram.py` (ran, clean).
 - **Secrets:** none in this repo. `FB_PIXEL_ID` in `pixel.js` is a public tracking ID, not a secret

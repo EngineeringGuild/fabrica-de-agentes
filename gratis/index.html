@@ -12,24 +12,16 @@
 <link rel="stylesheet" href="../style.css">
 <script src="../pixel.js" defer></script>
 <style>
-  .form-box {
+  .download-box {
     background: var(--surface, #f8f9fa);
     border: 1px solid var(--border, #dee2e6);
     border-radius: 8px;
     padding: 24px;
     margin: 24px 0;
   }
-  .form-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
-  .form-box .sub { margin: 0 0 16px; font-size: .9rem; color: var(--muted, #6c757d); }
-  .form-row { display: flex; flex-direction: column; gap: 10px; }
-  .form-row input {
-    padding: 10px 14px;
-    border: 1px solid var(--border, #dee2e6);
-    border-radius: 6px;
-    font-size: 1rem;
-    width: 100%;
-    box-sizing: border-box;
-  }
+  .download-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  .download-box .sub { margin: 0 0 16px; font-size: .9rem; color: var(--muted, #6c757d); }
+  .download-box .btn { display: block; width: 100%; box-sizing: border-box; text-align: center; margin-top: 10px; }
 </style>
 <meta property="og:image" content="https://fabricadeagentes.caiocastilho.com/media/brand/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -56,19 +48,12 @@
     <li><b>Agente 04 — Follow-up de Orçamentos:</b> cadência de 3 toques que recupera venda parada sem parecer cobrança.</li>
   </ul>
 
-  <div class="form-box">
-    <h3>Receba os 3 agentes por email — grátis</h3>
-    <p class="sub">3 PDFs completos + guia de implantação de cada um, direto na sua caixa.</p>
-    <div id="brevo-success" style="display:none;background:#d4edda;color:#155724;padding:12px 16px;border-radius:6px;text-align:center;font-weight:600;">
-      Agentes enviados! Confira seu email — os 3 PDFs estão a caminho.
-    </div>
-    <form id="brevo-form" class="form-row" method="POST" action="https://10ed6f30.sibforms.com/serve/MUIFAGNV3KEoc8YrXhmy7UtdGtmo2z9wXeo3Uxw32Qnl6L9L9uelLmC8x9FG5OFK4wNYgG_LtkA1DSF2Wqw5Zlcz1qOTUM3P2dv4U0SXMljbL136XDozLGQ-1Z4uVXU0tx9TKgFUq76gUs9B2QqOM9pBHFZREkbVoS1wHqNmUzf0gALK0Hk1SXGY3TAyLt8dIWfYoJrHa8A5_LdG2w==">
-      <input type="text" name="FIRSTNAME" placeholder="Seu nome" required>
-      <input type="email" name="EMAIL" placeholder="Seu melhor email" required>
-      <input type="text" name="email_address_check" value="" style="position:absolute;left:-5000px;" aria-hidden="true" tabindex="-1">
-      <input type="hidden" name="locale" value="pt">
-      <button type="submit" class="btn btn-primary" style="width:100%">Quero receber os 3 agentes grátis →</button>
-    </form>
+  <div class="download-box">
+    <h3>Baixe os 3 agentes agora — grátis</h3>
+    <p class="sub">3 PDFs completos + guia de implantação de cada um. Sem cadastro e sem e-mail.</p>
+    <a class="btn btn-primary" href="../downloads/Agente-01-Atendente-FAQ-GRATIS.pdf" download>Baixar o Agente 01 — Atendente FAQ (PDF)</a>
+    <a class="btn btn-primary" href="../downloads/Agente-02-Gerador-Conteudo-Social-GRATIS.pdf" download>Baixar o Agente 02 — Conteúdo Social (PDF)</a>
+    <a class="btn btn-primary" href="../downloads/Agente-04-Followup-Orcamentos-GRATIS.pdf" download>Baixar o Agente 04 — Follow-up (PDF)</a>
   </div>
 
   <h2>O que vem dentro de cada um</h2>
@@ -86,26 +71,15 @@
 </div>
 
 <script>
+// Medicao: um unico evento "Lead" por visita, no primeiro download (nenhum dado pessoal).
 (function(){
-  var f=document.getElementById('brevo-form');
-  if(!f)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var btn=f.querySelector('[type="submit"]');
-    btn.disabled=true;
-    btn.textContent='Enviando…';
-    var data=new FormData(f);
-    data.append('html_type','simple');
-    fetch(f.action,{method:'POST',body:data,mode:'no-cors'})
-      .then(function(){
-        f.style.display='none';
-        document.getElementById('brevo-success').style.display='block';
-        window.fdaTrack&&fdaTrack('Lead');
-      })
-      .catch(function(){
-        btn.disabled=false;
-        btn.textContent='Quero receber os 3 agentes grátis →';
-      });
+  var sent=false;
+  document.querySelectorAll('.download-box a[download]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(sent)return;
+      sent=true;
+      window.fdaTrack&&fdaTrack('Lead');
+    });
   });
 })();
 </script>

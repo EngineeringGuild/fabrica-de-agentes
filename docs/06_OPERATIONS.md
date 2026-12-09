@@ -61,4 +61,4 @@ fixed cost) and the custom domain (already owned, `caiocastilho.com`).
 ## Secrets
 
 None in this repo. `FB_PIXEL_ID` in `pixel.js` is a public tracking ID (not a secret) and is already
-filled in. Brevo/Hotmart API keys, if any, live in those services' own dashboards, not in this repo.
+filled in. Hotmart API keys, if any, live in those services' own dashboards, not in this repo.

@@ -29,8 +29,8 @@ excluded, matching robots.txt.
 ## Positioning (as encoded in the LP)
 
 R$47 launch price, JSON-LD structured data on `index.html` (flip `availability` to `InStock` once
-checkout is live — see the README's own note). Lead magnet (`/gratis/`) is the funnel entry: captures
-via Brevo, delivers 3 of the 10 agent PDFs.
+checkout is live — see the README's own note). Lead magnet (`/gratis/`) is the funnel entry: direct download of 3 of the 10 agent PDFs, no contact captured (so there is no e-mail
+follow-up).
 
 ## Next SEO actions
 

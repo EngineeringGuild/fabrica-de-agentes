@@ -32,5 +32,5 @@ to this repo's build.
 
 ## Open — outside this repo (tracked here for visibility only)
 
-Hotmart thank-you page config, order bump, affiliate program, Brevo attachment fix, beta-tester
+Hotmart thank-you page config, order bump, affiliate program, Brevo switch-off and contact export, beta-tester
 outreach — all HITL, tracked in `project-money/docs/WAR_ROOM.md`, not actionable from this repo.

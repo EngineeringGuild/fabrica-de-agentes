@@ -11,9 +11,10 @@
   not assume a framework or package manager is present.)
 - **`index.html`** — the offer LP (R$47 launch price), CTAs (`#cta-hero`, `#cta-comprar`) already
   point at the live Hotmart checkout (`pay.hotmart.com/C106375857V`).
-- **`/gratis/`** — lead magnet (3 of the 10 agent PDFs), captures via an embedded Brevo form
-  (`#brevo-form`, posts to a `sibforms.com` endpoint — the automation itself lives in Brevo, not this
-  repo).
+- **`/gratis/`** — lead magnet (3 of the 10 agent PDFs): direct PDF downloads, no form, no sign-up and
+  no third-party mailing service (Brevo was removed in v0.2.0). The Meta Pixel `Lead` event fires once on
+  the first download. The owner's plan for an own registration is in `docs/07_PLAN_REMOVE_BREVO.md`
+  (phase 2, not built).
 - **`/obrigado/`** — post-purchase page, configured as the Hotmart thank-you redirect.
 - **`pixel.js`** — Meta Pixel loader, self-gating on `window.FB_PIXEL_ID` (already filled in, a public
   ID, not a secret).
